@@ -1,0 +1,81 @@
+import type { OrderMaster } from '@/types/data-center'
+import { createLocalListStore } from '@/utils/localListStore'
+
+const KEY = 'mty-erp-dc-order-master-v3'
+
+function seed(): OrderMaster[] {
+  const d = new Date().toISOString().slice(0, 19).replace('T', ' ')
+  return [
+    {
+      id: 'o-demo-1',
+      erpOrderNo: 'SO-20260512-8801',
+      platformOrderId: '111-7788210-9923456',
+      platform: 'Amazon',
+      shopName: 'BR-猫头鹰-US-01',
+      msku: '猫头鹰-OCP-TI-BK',
+      orderTime: '2026-05-11 09:24:18',
+      shipDeadline: '2026-05-13 23:59:59',
+      buyerName: 'João Silva',
+      buyerEmailMasked: 'jo***@email.com',
+      countryCode: 'BR',
+      currency: 'BRL',
+      amountBrl: 329.9,
+      estimatedProfitBrl: 86.4,
+      orderStatus: '已发货',
+      refundStatus: '无',
+      paymentStatus: '已付款',
+      logisticsStatus: '运输中',
+      shipChannel: 'Loggi / 本地快递',
+      trackingNo: 'BR123456789BR',
+      updatedAt: d,
+    },
+    {
+      id: 'o-demo-2',
+      erpOrderNo: 'SO-20260512-8802',
+      platformOrderId: '#8821-991',
+      platform: 'Shopify',
+      shopName: '猫头鹰-br-dtc',
+      msku: '猫头鹰-SUN-POL-BK',
+      orderTime: '2026-05-12 14:02:00',
+      shipDeadline: '2026-05-14 18:00:00',
+      buyerName: 'Maria Santos',
+      buyerEmailMasked: 'ma***@gmail.com',
+      countryCode: 'BR',
+      currency: 'BRL',
+      amountBrl: 189.0,
+      estimatedProfitBrl: 41.2,
+      orderStatus: '待付款',
+      refundStatus: '无',
+      paymentStatus: '未付款',
+      logisticsStatus: '未发货',
+      shipChannel: '—',
+      trackingNo: '—',
+      updatedAt: d,
+    },
+    {
+      id: 'o-demo-3',
+      erpOrderNo: 'SO-20260510-7703',
+      platformOrderId: 'MLB-9988776655',
+      platform: 'Mercado Livre',
+      shopName: '猫头鹰-MLB-OF',
+      msku: '猫头鹰-LNS-CR39-PAIR',
+      orderTime: '2026-05-10 11:40:22',
+      shipDeadline: '2026-05-12 12:00:00',
+      buyerName: 'Carlos O.',
+      buyerEmailMasked: 'ca***@mercadolivre.com',
+      countryCode: 'BR',
+      currency: 'BRL',
+      amountBrl: 56.9,
+      estimatedProfitBrl: 12.8,
+      orderStatus: '已完成',
+      refundStatus: '无',
+      paymentStatus: '已付款',
+      logisticsStatus: '已签收',
+      shipChannel: 'Mercado Envios',
+      trackingNo: 'MLBR987654321',
+      updatedAt: d,
+    },
+  ]
+}
+
+export const orderMasterStore = createLocalListStore<OrderMaster>(KEY, seed)
